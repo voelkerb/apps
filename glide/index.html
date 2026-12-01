@@ -7,7 +7,6 @@
   <meta name="description" content="Glide helps teams organise projects and work together: tickets, wiki pages, shared whiteboards and presentations with live audience questions. Exports to PDF, Word and PowerPoint. Closed source: get in touch for details.">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="deck.css">
   <style>
     .hero h1 small { font-size: .38em; font-weight: 600; letter-spacing: 0; color: var(--muted); margin-left: .35em; }
     .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
@@ -71,62 +70,46 @@
     </div>
 
     <h2>Presentations</h2>
-    <div class="deck-wrap">
-      <div class="deck" id="deck" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Interactive demo presentation">
-        <section class="slide s1">
-          <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
-          <span class="eyebrow">Sprint review</span>
-          <h3>Q4 product<br><span>review</span></h3>
-          <p>Made in Glide. Click the slides, use the arrow keys or swipe.</p>
-        </section>
-        <section class="slide s2">
-          <span class="eyebrow">Sprint 12</span>
-          <h3>Shipped on time</h3>
-          <div class="kpis">
-            <div class="kpi"><span class="num" data-to="18">0</span><span class="lab">of 24 tickets done</span><div class="bar"><i style="--w:75%"></i></div></div>
-            <div class="kpi"><span class="num" data-to="94" data-suffix="%">0</span><span class="lab">of planned scope delivered</span><div class="bar"><i style="--w:94%"></i></div></div>
-            <div class="kpi"><span class="num" data-to="6">0</span><span class="lab">bugs closed</span><div class="bar"><i style="--w:60%"></i></div></div>
-          </div>
-        </section>
-        <section class="slide s3">
-          <span class="live"><i></i><span>LIVE · <span data-joined>12</span> joined</span></span>
-          <span class="eyebrow">Question 1 of 2</span>
-          <h3>What should we build next?</h3>
-          <div class="poll" role="group" aria-label="Vote"></div>
-        </section>
-        <section class="slide s4">
-          <span class="live"><i></i><span>LIVE · <span data-joined>12</span> joined</span></span>
-          <span class="eyebrow">Question 2 of 2</span>
-          <h3>One word for this sprint</h3>
-          <div class="cloud" aria-live="polite"></div>
-          <form class="addword" autocomplete="off"><input type="text" maxlength="18" placeholder="Add your word" aria-label="Add your word"><button type="submit">Add</button></form>
-        </section>
-        <section class="slide s5">
-          <span class="eyebrow">Your turn</span>
-          <h3>Join from your phone</h3>
-          <div class="code" aria-label="Join code 4 8 2 1"><b>4</b><b>8</b><b>2</b><b>1</b></div>
-          <p>Audiences answer polls, word clouds and scales live. Results appear on the big screen.</p>
-        </section>
-        <button class="nav prev" type="button" aria-label="Previous slide">‹</button>
-        <button class="nav next" type="button" aria-label="Next slide">›</button>
-        <div class="dots"></div>
+    <div class="prose">
+      <p>Build slides in Glide and present them right from the browser. Add notes, shapes, pictures and ticket cards, or drop in a fully interactive web page. Let the audience join with their phones and answer your questions live.</p>
+    </div>
+    <div class="stage glide-stage" style="margin-top:14px">
+      <img class="dev-mac" src="img/mac-editor.png" alt="The Glide presentation editor with the slide strip, a slide with key numbers and linked ticket cards, and the Present and Present live buttons" loading="lazy">
+      <img class="dev-iphone" src="img/iphone-join.png" alt="An audience member's phone showing the live poll results and the answer options" loading="lazy">
+    </div>
+    <div class="gallery">
+      <div class="row">
+        <figure>
+          <img src="img/mac-present-title.png" alt="A presentation in presenter mode with a QR code and join code in the corner" loading="lazy">
+          <figcaption>Present live: the audience joins with the QR code or a short code.</figcaption>
+        </figure>
+        <figure>
+          <img src="img/mac-present-poll.png" alt="A live poll with the results growing as people vote" loading="lazy">
+          <figcaption>Polls update on the big screen as answers arrive.</figcaption>
+        </figure>
       </div>
-      <div class="deck-bar">
-        <span>An interactive demo, built with plain HTML and CSS. Try the questions.</span>
-        <div class="tools">
-          <div class="seg" role="group" aria-label="Transition">
-            <button type="button" data-transition="horizontal" aria-pressed="true">Slide</button>
-            <button type="button" data-transition="vertical" aria-pressed="false">Vertical</button>
-            <button type="button" data-transition="fade" aria-pressed="false">Fade</button>
-          </div>
-          <button class="plain" id="deck-fullscreen" type="button">Full screen</button>
-        </div>
+      <div class="row">
+        <figure>
+          <img src="img/mac-present-cloud.png" alt="A word cloud made from the audience's answers" loading="lazy">
+          <figcaption>Word clouds grow with every answer.</figcaption>
+        </figure>
+        <figure>
+          <img src="img/mac-present-chart.png" alt="An interactive chart slide where the presenter switches between measures" loading="lazy">
+          <figcaption>Interactive web pages as slides: the audience sees what you pick.</figcaption>
+        </figure>
       </div>
     </div>
+    <ul class="features" style="margin-top:18px">
+      <li><b>Live audience questions</b><span>Multiple choice, word cloud, scale and open text. Show results live or reveal them when you are ready.</span></li>
+      <li><b>Interactive slides</b><span>Use a full web page with charts, animations and controls. Your audience follows along on their own screens.</span></li>
+      <li><b>Present anywhere</b><span>Slide, vertical or fade transitions, full screen and a pointer. Present straight from the browser, with no software to install.</span></li>
+      <li><b>Built for teams</b><span>Share a deck with a project, link ticket cards and let others edit with you. The Glide bot can help with slides.</span></li>
+      <li><b>Ready for business</b><span>Export to PowerPoint and PDF, with your slide numbers, footer and size.</span></li>
+    </ul>
 
     <h2>About</h2>
     <div class="prose">
-      <p>Glide is where a team keeps its work organised and moves it forward together. Plan in projects, sketch ideas on shared whiteboards, write things down in a wiki and present results with live audience questions. Everything exports to PDF, Word and PowerPoint, so it is ready for business. It runs in the browser on your Mac and installs on iPhone and iPad.</p>
+      <p>Glide is where a team keeps its work organised and moves it forward together. Plan in projects, sketch ideas on shared whiteboards, write things down in a wiki and present results with live audience questions. Everything exports to PDF, Word and PowerPoint, so it is ready for business. Glide is built on web technology, so it runs in any modern browser and installs as an app on your phone, tablet or computer.</p>
     </div>
 
     <h2>Features</h2>
@@ -137,12 +120,12 @@
       <li><b>Apple Pencil</b><span>Sketch and annotate on whiteboards with Apple Pencil or your finger.</span></li>
       <li><b>Team wiki</b><span>Pages your team writes together, with tickets, files and whiteboards embedded.</span></li>
       <li><b>Live presentations</b><span>Slides with polls, word clouds and scales. The audience answers from their phones.</span></li>
-      <li><b>All your content</b><span>Pages, whiteboards, slides, links and local files in one organised tree, with search. Local files stay on your computer.</span></li>
+      <li><b>Your files stay yours</b><span>Open your local files straight from the browser, right from your project's content, in the app you already use. They are never uploaded to the cloud. Needs the small Glide Companion helper for Mac or Windows.</span></li>
+      <li><b>All your content</b><span>Pages, whiteboards, slides, links and files in one organised tree, with search.</span></li>
       <li><b>Business-ready exports</b><span>Pages to PDF and Word, whiteboards to PDF and PNG, presentations to PowerPoint and PDF.</span></li>
       <li><b>Glide bot</b><span>An AI assistant for tickets, pages and whiteboards. Ticket and wiki changes need your approval.</span></li>
       <li><b>GitHub and Jira</b><span>Tickets follow your pull requests. Connect Jira, or use Glide on its own.</span></li>
-      <li><b>On every device</b><span>Mac, iPhone and iPad, with push notifications for mentions and due dates.</span></li>
-      <li><b>Light, dark, English, German</b><span>Both themes, and the interface in two languages.</span></li>
+      <li><b>On every device</b><span>Phone, tablet and computer. Install it as an app, and get push notifications for mentions and due dates.</span></li>
     </ul>
 
     <h2>Availability</h2>
@@ -155,6 +138,5 @@
       <a href="../">Benjamin Völker</a>
     </footer>
   </div>
-  <script src="deck.js"></script>
 </body>
 </html>
