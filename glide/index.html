@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Glide – Tickets, docs, whiteboards and slides in one workspace</title>
-  <meta name="description" content="Glide is a fast project workspace for tickets, wiki pages, whiteboards and presentations, with an AI assistant. Works with Jira and GitHub. Closed source: get in touch for details.">
+  <title>Glide – Organise projects and work together</title>
+  <meta name="description" content="Glide helps teams organise projects and work together: tickets, wiki pages, shared whiteboards and presentations with live audience questions. Exports to PDF, Word and PowerPoint. Closed source: get in touch for details.">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="deck.css">
   <style>
     .hero h1 small { font-size: .38em; font-weight: 600; letter-spacing: 0; color: var(--muted); margin-left: .35em; }
     .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
@@ -19,7 +20,13 @@
     .gallery img { display: block; width: 100%; height: auto; filter: drop-shadow(0 14px 30px rgba(0,0,0,.25)); }
     .gallery .phones img { width: min(100%, 300px); margin: 0 auto; }
     .gallery figcaption { color: var(--muted); font-size: .9rem; text-align: center; margin-top: 8px; }
-    @media (max-width: 560px) { .gallery .row { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) {
+      .gallery .row { grid-template-columns: 1fr; }
+      .gallery .phones img { width: min(100%, 340px); }
+      .glide-stage { flex-direction: column; align-items: center; padding: 22px 0 26px; }
+      .glide-stage .dev-mac { width: 94%; margin: 0; }
+      .glide-stage .dev-iphone { position: static; width: min(66%, 270px); margin-top: -12%; }
+    }
   </style>
 </head>
 <body>
@@ -29,14 +36,14 @@
     <div class="hero">
       <img src="icon.svg" alt="Glide app icon">
       <h1>Glide<small>by voelkerb</small></h1>
-      <p>Tickets, docs, whiteboards and slides in one fast workspace.</p>
+      <p>Organise projects and work together: tickets, docs, whiteboards and slides.</p>
       <div class="actions">
         <a class="btn primary" href="mailto:info@voelkerb.com?subject=Glide">Contact me for details</a>
       </div>
     </div>
 
     <h2>Screenshots</h2>
-    <div class="stage">
+    <div class="stage glide-stage">
       <img class="dev-mac" src="img/mac-frame.png" alt="Glide on Mac showing a Kanban board with the sprint's tickets in To do, In progress and Done" loading="lazy">
       <img class="dev-iphone" src="img/iphone-frame.png" alt="Glide on iPhone showing the same Kanban board in the light theme" loading="lazy">
     </div>
@@ -63,25 +70,79 @@
       </div>
     </div>
 
+    <h2>Presentations</h2>
+    <div class="deck-wrap">
+      <div class="deck" id="deck" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Interactive demo presentation">
+        <section class="slide s1">
+          <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
+          <span class="eyebrow">Sprint review</span>
+          <h3>Q4 product<br><span>review</span></h3>
+          <p>Made in Glide. Click the slides, use the arrow keys or swipe.</p>
+        </section>
+        <section class="slide s2">
+          <span class="eyebrow">Sprint 12</span>
+          <h3>Shipped on time</h3>
+          <div class="kpis">
+            <div class="kpi"><span class="num" data-to="18">0</span><span class="lab">of 24 tickets done</span><div class="bar"><i style="--w:75%"></i></div></div>
+            <div class="kpi"><span class="num" data-to="94" data-suffix="%">0</span><span class="lab">of planned scope delivered</span><div class="bar"><i style="--w:94%"></i></div></div>
+            <div class="kpi"><span class="num" data-to="6">0</span><span class="lab">bugs closed</span><div class="bar"><i style="--w:60%"></i></div></div>
+          </div>
+        </section>
+        <section class="slide s3">
+          <span class="live"><i></i><span>LIVE · <span data-joined>12</span> joined</span></span>
+          <span class="eyebrow">Question 1 of 2</span>
+          <h3>What should we build next?</h3>
+          <div class="poll" role="group" aria-label="Vote"></div>
+        </section>
+        <section class="slide s4">
+          <span class="live"><i></i><span>LIVE · <span data-joined>12</span> joined</span></span>
+          <span class="eyebrow">Question 2 of 2</span>
+          <h3>One word for this sprint</h3>
+          <div class="cloud" aria-live="polite"></div>
+          <form class="addword" autocomplete="off"><input type="text" maxlength="18" placeholder="Add your word" aria-label="Add your word"><button type="submit">Add</button></form>
+        </section>
+        <section class="slide s5">
+          <span class="eyebrow">Your turn</span>
+          <h3>Join from your phone</h3>
+          <div class="code" aria-label="Join code 4 8 2 1"><b>4</b><b>8</b><b>2</b><b>1</b></div>
+          <p>Audiences answer polls, word clouds and scales live. Results appear on the big screen.</p>
+        </section>
+        <button class="nav prev" type="button" aria-label="Previous slide">‹</button>
+        <button class="nav next" type="button" aria-label="Next slide">›</button>
+        <div class="dots"></div>
+      </div>
+      <div class="deck-bar">
+        <span>An interactive demo, built with plain HTML and CSS. Try the questions.</span>
+        <div class="tools">
+          <div class="seg" role="group" aria-label="Transition">
+            <button type="button" data-transition="horizontal" aria-pressed="true">Slide</button>
+            <button type="button" data-transition="vertical" aria-pressed="false">Vertical</button>
+            <button type="button" data-transition="fade" aria-pressed="false">Fade</button>
+          </div>
+          <button class="plain" id="deck-fullscreen" type="button">Full screen</button>
+        </div>
+      </div>
+    </div>
+
     <h2>About</h2>
     <div class="prose">
-      <p>Glide brings your tickets, documentation, whiteboards and presentations together in one fast web app. It runs in the browser on your Mac and installs on your iPhone or iPad like an app. Use its own projects, or connect Jira and GitHub and keep working where your team already is.</p>
+      <p>Glide is where a team keeps its work organised and moves it forward together. Plan in projects, sketch ideas on shared whiteboards, write things down in a wiki and present results with live audience questions. Everything exports to PDF, Word and PowerPoint, so it is ready for business. It runs in the browser on your Mac and installs on iPhone and iPad.</p>
     </div>
 
     <h2>Features</h2>
     <ul class="features">
-      <li><b>Projects and tickets</b><span>Simple task projects, or software projects with epics, stories, tasks, bugs and improvements. Public or private per project.</span></li>
-      <li><b>Every view you need</b><span>Personal to-do list, backlog with sprints, Kanban board and roadmap. Show, hide and set your default view.</span></li>
-      <li><b>Whiteboards</b><span>Sticky notes, shapes, text, lines and arrows that stay connected, flowchart shapes and ticket cards. Everyone edits together, with PDF and PNG export.</span></li>
-      <li><b>Wiki pages</b><span>A formatted editor with slash commands. Link tickets and pages, embed whiteboards and files. Pages are stored as Markdown.</span></li>
-      <li><b>Presentations</b><span>Build slides on the same canvas and present them with transitions, right from the browser.</span></li>
-      <li><b>Glide bot</b><span>An AI assistant that finds and creates tickets, writes wiki pages and edits whiteboards. Ticket and wiki changes wait for your approval.</span></li>
-      <li><b>GitHub</b><span>Branches and draft pull requests from a ticket. Ticket status follows the pull request, and issues can stay in sync.</span></li>
-      <li><b>Jira, optional</b><span>Connect Jira to browse boards, backlog and roadmap. Without Jira, Glide works with its own projects.</span></li>
-      <li><b>My content</b><span>Pages, whiteboards, presentations, links and local files in one tree, with search across all of it.</span></li>
-      <li><b>Made for phones</b><span>Install it from Safari, get push notifications for mentions and due dates, and use touch gestures on the board.</span></li>
-      <li><b>Light, dark, English and German</b><span>Both themes, and the interface in English or German.</span></li>
-      <li><b>Live updates</b><span>Changes by your team and by the bot show up in open lists and boards without reloading.</span></li>
+      <li><b>Organise projects</b><span>Tasks, backlog with sprints, Kanban and roadmap for every project.</span></li>
+      <li><b>Control who sees what</b><span>Public or private projects, with managers and shared access.</span></li>
+      <li><b>Shared whiteboards</b><span>Everyone with access edits the same board. Changes show up within seconds, and you see who is there.</span></li>
+      <li><b>Apple Pencil</b><span>Sketch and annotate on whiteboards with Apple Pencil or your finger.</span></li>
+      <li><b>Team wiki</b><span>Pages your team writes together, with tickets, files and whiteboards embedded.</span></li>
+      <li><b>Live presentations</b><span>Slides with polls, word clouds and scales. The audience answers from their phones.</span></li>
+      <li><b>All your content</b><span>Pages, whiteboards, slides, links and local files in one organised tree, with search. Local files stay on your computer.</span></li>
+      <li><b>Business-ready exports</b><span>Pages to PDF and Word, whiteboards to PDF and PNG, presentations to PowerPoint and PDF.</span></li>
+      <li><b>Glide bot</b><span>An AI assistant for tickets, pages and whiteboards. Ticket and wiki changes need your approval.</span></li>
+      <li><b>GitHub and Jira</b><span>Tickets follow your pull requests. Connect Jira, or use Glide on its own.</span></li>
+      <li><b>On every device</b><span>Mac, iPhone and iPad, with push notifications for mentions and due dates.</span></li>
+      <li><b>Light, dark, English, German</b><span>Both themes, and the interface in two languages.</span></li>
     </ul>
 
     <h2>Availability</h2>
@@ -94,5 +155,6 @@
       <a href="../">Benjamin Völker</a>
     </footer>
   </div>
+  <script src="deck.js"></script>
 </body>
 </html>
